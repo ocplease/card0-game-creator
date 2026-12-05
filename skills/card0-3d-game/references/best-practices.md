@@ -9,9 +9,19 @@ comes from a real mistake.
 2. **A banner only for news**, one short line, said once, that the table can't show: the narrator at night ("🌙 预言家请睁眼……"), what just happened to this player ("小白 给了你一张 FLIP 3：点一位玩家"), what a reveal means, a round's result, a new round ("第 2 轮 / 共 3 轮").
 3. **What a player holds or has earned sits with them.** Their role or word is their own card on the table (hold to look); scores and status go in `marks` on their name tag.
 4. **One tap where possible.** Use `pick` on seats, cards and the middle row instead of a list of buttons. If only one move exists and it's a tap, the table starts it. Avoid menus of 20 labelled actions.
-5. **Suggestions for every text action**, built from what this seat knows: the 全知者 gets the real meaning, a 瞎掰者 gets openings for a believable story ("这是古代的一种……"), a werewolf gets believable lies, a seer gets their actual finding phrased as a claim.
+5. **The chat box says a few words, never how to play.** `input.prompt` is a label for the box: what it is for, in a handful of words ("说点什么", "你怀疑谁？", "Say the answer"); the table shows at most two lines of it. No rules, no tactics, no "you could…": players have their own way to play. For people leave `suggestions` empty in free talk (ready-made lines put words in their mouth); keep them only where a tap truly replaces typing (a short list of real choices). AI players do need the brief: give the longer prompt and example lines to them only (`ctx.players[seat].bot`), or put it in the view's `you`. 卧底猜词 does this (`hint(short, long)` in its rules).
 6. **Every game finishes.** A fixed number of rounds or one decisive vote; every waiting step has a timer; a timeout does something sensible (skip the speech: "（没想好，跳过了）"; close the vote with the votes in).
 7. **Results say why.** `result.summary` and log lines name who won and why ("投出了狼人 小白，村庄获胜！"); `reveal` opens every secret.
+
+## The play screen: one job per zone
+
+A 3D game's screen reads at a glance, like a party game on a console (a child follows it). The table lays it out; a game keeps it clean by what it sends. We learned this from a 卧底猜词 screen where team chips floated over the table, four buttons wrapped into two rows under a subtitle, and the chat box carried five lines of advice.
+
+- **Top: one status bar.** The clock and at most one short line (`banner`), with the player's own chips under it (`marks`: team, role; 2–3 at most, a word or two each). Don't set `phase`: the table draws no phase track.
+- **Middle: the table.** The characters and one subtitle line at a time. Say things as `speech` and host cues (`host`), one at a time; don't restate a host cue in the banner.
+- **Bottom: one row of big round buttons, then the chat box.** A move with an `icon` draws as a round badge with its name under it. At most 3–4 at once, the main move first with `tone: "primary"` (gold), `"danger"` for the dangerous one (red); file the rest under one `menu`. Labels of a word or two.
+- **The host calls the flow, nothing more.** Round starts, time is nearly up, the result. It doesn't comment on play or take sides; what counts in an argument is for the players (the host AI may quietly adjust a count from what they said, as in 卧底猜词's 抗议/申诉).
+- **The end is the final results screen** (the platform's): places, figures, the total, one column per round. Give `result.scores` and `result.rounds` (a short `title` like "第1轮 · 鞭炮" and a line per seat like "🔵Mole caught +2") so it can show them.
 
 ## Hidden information
 
