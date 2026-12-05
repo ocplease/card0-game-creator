@@ -61,6 +61,27 @@ actions: {
 - The legal actions grouped by type become buttons; picks narrow them down tap by tap. When only one move is possible and it's a tap, tapping starts by itself.
 - Actions with `input` open the speech box (prompt, quick-pick suggestions, character limit).
 
+### Playing a card from the hand
+
+Cards a player **holds** are played from their hand, never from a row of buttons ("出牌 玫瑰", "出牌 骷髅头"):
+
+```ts
+// view(): the viewer's own hand face up, everyone else's as backs
+seats[i].hand = i === me
+  ? myCards.map((key, k) => ({ id: `h-${i}-${k}`, card: key }))
+  : Array.from({ length: handCount[i] }, (_, k) => ({ id: `h-${i}-${k}`, back: "cards" }))
+
+// the move that plays one: `card` names the arg holding the card key
+actions: { playCard: { label: "出牌", card: "card", tone: "primary" } }
+// legal(): { type: "playCard", args: { card: "rose" } } for each card key the seat can play now
+```
+
+- The player's own hand lies along the bottom of their screen. Cards a move can play are lit; a tap raises one, a second tap on it throws it down. Holding a card shows it big.
+- Whoever plays (a person or an AI player) throws the card down in front of them with the card's swish and slap. You write no `fx` for this: it happens when a card leaves a seat's `hand`.
+- Keep the `hand` list in step with the state: remove the card when it is played, so the throw and the sound fire.
+- Buttons are for moves that are not a card: pass, bid, challenge. A hand shown only as a mark (`🃏 手牌 3`) with one button per card is wrong.
+- With several moves for one card (play or discard), the raised card shows those buttons over it.
+
 ## Animations (`fx`)
 
 Map an event type to a gesture; field names point into `event.data`

@@ -92,6 +92,7 @@ important ones:
 3. Every waiting step has a timer (`timer` in `apply`, `meta.startTimer` for the first step).
 4. Secrets are `secret(value, [seats])`; the table each player sees is built from what they know, not from the truth.
 5. Waiting must not give anyone away: if a role skips a step, everyone else learns who it is.
+6. Cards a player holds are played from their hand: list them in `seats[i].hand` and give the playing move `card`. The player taps a card in their hand (tap to raise, tap again to throw it down), and the character throws it with a sound. Never one button per card.
 
 **Done:** `npm run game -- check <slug>` reports no crashes, stuck games, refused moves or leaks.
 
