@@ -22,3 +22,7 @@ more; don't build games as manifests of printed cards.
 `card0-3d-game` drives a whole build itself and tells you when to use
 `card0-cli` (art, account id). Once dispatched to it, follow it through; don't
 re-dispatch per stage.
+
+A request to make a game "more fun", "less weak" or to "polish the gameplay"
+is a design job, not a bug fix: `card0-3d-game` has the method in
+`references/gameplay-design.md`.

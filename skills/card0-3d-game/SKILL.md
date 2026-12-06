@@ -56,6 +56,13 @@ Do the stages in order. Each has a "done" line; don't move on before it holds.
 
 ### 1. Design on one page
 
+First design the play itself with
+[references/gameplay-design.md](references/gameplay-design.md): the one
+moment the table shouts at, private facts that claims can be checked against,
+partly overlapping information, one public fact, a job for every role. Asked
+to polish a game that "feels weak"? Use the diagnosis table there before
+changing any code.
+
 Write down, in the game's language:
 - the goal for each side or player, and how the game ends (a fixed number of rounds or one decisive vote; every game must finish);
 - the phases in order (e.g. 夜晚 → 发言 → 投票) and, for each, **who acts, what they choose, and how long they get**;
@@ -68,7 +75,7 @@ nothing to do at 3 players), decide it, write the decision down, and tell the
 user. If the user corrects the design, rebuild from their version; don't
 patch the old one.
 
-**Done:** you can say, for every phase, what each seat sees and taps.
+**Done:** you can say the game's moment in one sentence, and, for every phase, what each seat sees and taps.
 
 ### 2. Create the folder
 
