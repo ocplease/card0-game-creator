@@ -23,8 +23,8 @@ seats[i] = {
   board: [card, …],       // in front of the player, up to 6 slots, slot = index
   hand: [card, …],        // in their hand (others see backs and a count)
   items: [card, …],       // items by the avatar (a gun, a token): kind "item" in game.json
-  marks: [{ icon: "⭐", label: "3 分", tone: "ok" }],   // chips on the name tag: danger | warn | info | ok
-  status: "已投票",         // short status on the name tag
+  marks: [{ icon: "▶", tone: "info" }],  // NOT drawn under the name on the 3D table: an "info" mark lights the acting seat; your own marks show at the top of your screen
+  status: "已投票",         // kept in state for AI players; not drawn on the name tag
   speaking: true,         // spotlight: has the floor now
   said: "一种古代的乐器",    // their line this round (kept in state for AI players; shown as a bubble when spoken)
   asleep: true,           // head down (night). Your own seat asleep closes your eyes: night overlay with the banner as narrator
