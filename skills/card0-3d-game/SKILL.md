@@ -56,12 +56,14 @@ Do the stages in order. Each has a "done" line; don't move on before it holds.
 
 ### 1. Design on one page
 
-First design the play itself with
-[references/gameplay-design.md](references/gameplay-design.md): the one
-moment the table shouts at, private facts that claims can be checked against,
-partly overlapping information, one public fact, a job for every role. Asked
-to polish a game that "feels weak"? Use the diagnosis table there before
-changing any code.
+First design the play itself, from the abstract to the concrete, with
+[references/gameplay-design.md](references/gameplay-design.md): read the
+brief, pick **one** proven engine of fun for it
+([references/mechanisms.md](references/mechanisms.md): twelve engines, the
+games that prove them, and which requests they fit), write the one moment the
+table shouts at, then design who knows what and what pays. Asked to polish a
+game that "feels weak"? Run `npm run game -- eval` and use the diagnosis
+table there before changing any code.
 
 Write down, in the game's language:
 - the goal for each side or player, and how the game ends (a fixed number of rounds or one decisive vote; every game must finish);
@@ -131,16 +133,19 @@ be complete and the view must carry what a player needs to reason (e.g.
 npm run web
 # then open http://localhost:8081/dev/table?game=<slug>&players=6
 npm run game -- check <slug>
+npm run game -- eval <slug>
 npm run game -- sim <slug> --games 300
 npm run game -- sim <slug> --games 1 --log 1
 ```
+
+- `eval` answers "playable?" and "interesting?" with numbers and writes `EVAL.md`: gates marked `FIX` (a wait without a timer, an empty text box, an idle seat) and signals marked `WEAK` (length, real choices, waiting, ties, blowouts, comebacks, whether thinking pays), each with what to change. Fix every `FIX`, then take the first `WEAK`, change one thing, run again. See [references/evaluation.md](references/evaluation.md).
 
 - Dev table: you play one seat, the other seats run `bot.ts`. No server, login or credits. The panel switches seat (play every role's screen), changes player count, speeds the clock up to 8×, skips a timer, restarts, and shows the referee log (private events included). `&seed=x` deals the same game every time.
 - Play at least one full game per distinct role at the smallest and largest player count. Look at it as a newcomer: is the next move obvious without reading anything? Does every animation match what happened?
 - `sim` writes `BALANCE.md`: team win rates, or each seat's share of wins for score games. If one side wins far more than intended, read one game with `--log 1` and decide whether the **rules** or the **bot** causes it (bots copying obvious hints, a role that always wins a tie), then fix that one. Tune data (role mixes, timers, scores) before code.
 - Headless check: Playwright is available; screenshot the dev table at each phase and look at the screenshots.
 
-**Done:** you played full games on the dev table, `check` is clean, and `BALANCE.md` is within the intended range (say what that range is).
+**Done:** you played full games on the dev table, `check` is clean, `eval` shows no `FIX` and every remaining `WEAK` line is explained, and `BALANCE.md` is within the intended range (say what that range is).
 
 ### 7. Publish (only when the user asks)
 

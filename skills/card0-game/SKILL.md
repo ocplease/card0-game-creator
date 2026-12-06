@@ -25,4 +25,6 @@ re-dispatch per stage.
 
 A request to make a game "more fun", "less weak" or to "polish the gameplay"
 is a design job, not a bug fix: `card0-3d-game` has the method in
-`references/gameplay-design.md`.
+`references/gameplay-design.md`, the catalogue of proven mechanisms in
+`references/mechanisms.md` and the measuring loop in
+`references/evaluation.md`.

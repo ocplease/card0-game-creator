@@ -2,9 +2,25 @@
 
 Read this before stage 1, and again whenever someone says a game is "weak",
 "boring" or "has no aha moment". A game that passes every check and surprises
-nobody is not done. The method is the one behind small-box Japanese party
-games: one twist, a handful of cards, three sentences of rules, and the depth
-comes from the players.
+nobody is not done.
+
+## From a request to a game: abstract to concrete
+
+Work down this ladder in order. Each step narrows the one before it.
+
+| Step | Question | Output | Where |
+|---|---|---|---|
+| 1. Brief | Who plays, how many, what mood, how much talk, how long, what theme? | Six lines, defaults filled in | [mechanisms.md](mechanisms.md) |
+| 2. Engine | Which proven tension fits that brief? | One engine (A–L) and at most one twist | [mechanisms.md](mechanisms.md) |
+| 3. Moment | When does the table shout? | One sentence, then the game in three sentences | below, 1–2 |
+| 4. Information and scoring | Who knows what, what can be checked, what pays? | The deal, the public fact, the score lines | below, 3–11 |
+| 5. Build, measure, iterate | Is it playable? Is it interesting? | `EVAL.md` in range, one game played per role | [evaluation.md](evaluation.md) |
+
+If step 3 will not come, the engine is wrong for the brief: go back to step 2.
+
+The method below is the one behind small-box Japanese party games: one
+twist, a handful of cards, three sentences of rules, and the depth comes from
+the players.
 
 ## The method
 
@@ -44,15 +60,17 @@ comes from the players.
 11. **Anyone can play.** Each text step offers 3 suggestion chips built from
     that player's own secret; one hard filter stops the secret word itself.
 12. **Test the fun with numbers.** Give `bot.ts` real reasoning from what its
-    seat can see, run `sim`, and read `BALANCE.md` per role. Targets: hidden
-    role caught in about 30–50% of rounds; points per round within about 25%
-    between roles; every score line used in at least 1 game in 5; no seat
-    favoured. If one role wins by luck of the draw, change the scoring. If the
-    bots just play badly, fix the bot. Know which one you are fixing.
+    seat can see, then run `npm run game -- eval` and work the loop in
+    [evaluation.md](evaluation.md). For hidden-role games also read
+    `BALANCE.md` per role (`sim`, with a `tally` in `bot.ts`): hidden role
+    caught in about 30–50% of rounds; points per round within about 25%
+    between roles; every score line used in at least 1 game in 5.
 
 ## Diagnosing a weak game
 
-Name the fault before touching code, and tell the user in one sentence.
+Run `npm run game -- eval` first; then name the fault before touching code,
+and tell the user in one sentence. The right-hand numbers are steps of the
+method above.
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -89,3 +107,9 @@ player prove a lie. First scoring gave the thief 3.0–3.7 points a round
 against about 1 for guests; after adding the Butler's count, the personal
 points and a reasoning bot, 400 simulated games gave thief 1.8–2.0 vs guest
 1.3–1.6, thief caught 20–30% of rounds, seats fair.
+
+`eval` on both versions: the old game had 26 of 40 signals in range (93% of
+4-player games ended in a shared win, nobody ever came from behind); the new
+one 40 of 45, with a thinking player winning 1.4–3.7× as often as a random
+one. It still flags ties at 7 players (43%) and few comebacks at 4: the next
+things to tune.
