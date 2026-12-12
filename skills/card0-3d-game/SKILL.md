@@ -135,6 +135,23 @@ npm run game -- sim <slug> --games 1 --log 1
 
 **Done:** you played full games on the dev table, `check` is clean, and `BALANCE.md` is within the intended range (say what that range is).
 
+**The cover is never a 3D box.** No box model, no box picture, no photographed
+box: the box tools in `@card0/art` (`boxArt`, `buildBox`, `productShot`) are
+gone and throw, `npm run game -- check` reports art that calls them, and
+`card0 game push` refuses it (`BOX_COVER`). The cover is a flat 2048×2048
+poster made with `coverArt()` from `@card0/art`. Once the game plays, the best
+cover is the game itself: a screenshot of the dev table saved as
+`art/table.jpg` (in the card0 checkout, `node scripts/shoot-table.mjs` takes it
+in photo mode, without name tags), framed by the poster template:
+
+```js
+pieces.cover = { width: COVER_SIZE, height: COVER_SIZE, render: async () => coverArt({
+  template: 'poster', art: await image('art/table.jpg'), title: GAME.name, tagline, palette, players: '3-8', minutes: 15 }) }
+```
+
+Render it with `npm run game -- art <slug>` and point `game.json`'s `cover` at
+`art/cover.jpg`. See [references/publish.md](references/publish.md), "Cover and card art".
+
 ### 7. Publish (only when the user asks)
 
 Follow [references/publish.md](references/publish.md): sign in with the

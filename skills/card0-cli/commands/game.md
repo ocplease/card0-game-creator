@@ -56,13 +56,15 @@ need `--yes`. `game push --submit --yes` does both.
 
 ## Cover
 
-`game image generate [game]` generates textless 3:4 cover art from the saved
+`game image generate [game]` generates textless 3:4 cover art (a flat poster
+illustration, never a game box or packaging) from the saved
 game metadata for 50 credits on success and saves it. It takes no prompt and
 works only while the game is a **draft** (push the 3D game first: a new
 game is a draft; a published one gets an edit copy). Inspect the current cover before retrying an
 uncertain request: the first one may have succeeded.
 
-`game image upload` sets a supplied cover: JPEG, PNG, WebP or GIF, at most
+`game image upload` sets a supplied cover (never a picture of a game box; the
+best is a screenshot of the game on its table, framed with `coverArt()`): JPEG, PNG, WebP or GIF, at most
 5 MB, exactly 3:4 (e.g. 1242×1656). Crop it first; other ratios are rejected.
 
 ## Rule visual guide

@@ -27,7 +27,7 @@ generation tools, and don't draw or overlay card text with code.
 ## Order
 
 1. The game must be a **draft** (`npm run game -- publish <slug> --status draft`). Published games are read-only to the CLI.
-2. `card0 game image generate <gameId>`: cover.
+2. `card0 game image generate <gameId>`: cover (a flat illustration, never a game box).
 3. Per deck, one sample front: `card0 card image generate <cardId> --face front --prompt "One complete portrait 3:4 card. <style>. Exact title '<name>', text '<description>' in <language>. Illustration: <scene>. No watermark."` Inspect it, show it to the user, and wait for approval of the style before the remaining fronts.
 4. Remaining unique fronts, one call each, repeating the approved style.
 5. One back per deck: `card0 card image generate <oneCardOfTheDeck> --face back --prompt "Textless ornamental back, <emblem>, matching <style>"`. It applies to the whole deck; check a sibling card's image list afterwards.
