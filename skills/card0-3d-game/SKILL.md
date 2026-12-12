@@ -88,11 +88,12 @@ for the 3D table). Then apply every rule in
 important ones:
 
 1. The top of the table is the clock. Whose move it is shows on the table (spotlight, a turn mark); what to do shows in the glowing seats and cards, the buttons and the tap prompts. A banner only for news the table can't show. A newcomer never needs `rules.md` to know their next move.
-2. Every choice is a tap or a suggestion away; text actions come with `suggestions` built from what this seat knows.
+2. Every choice is a tap away. A text action's `input.prompt` is a label for the chat box: a few words saying what the box is for ("说点什么", "你怀疑谁？"), never rules or tactics — players have their own way to play. For people leave `suggestions` empty in free talk; keep them only where a tap replaces typing a real choice. AI players get the fuller brief and example lines (`ctx.players[seat].bot`).
 3. Every waiting step has a timer (`timer` in `apply`, `meta.startTimer` for the first step).
 4. Secrets are `secret(value, [seats])`; the table each player sees is built from what they know, not from the truth.
 5. Waiting must not give anyone away: if a role skips a step, everyone else learns who it is.
 6. Cards a player holds are played from their hand: list them in `seats[i].hand` and give the playing move `card`. The player taps a card in their hand (tap to raise, tap again to throw it down), and the character throws it with a sound. Never one button per card.
+7. The screen has one job per zone, like a party game on a console: the top is the clock and at most one short line (with the player's own marks under it), the middle is the table with one subtitle line, the bottom is ONE row of big round buttons and the chat box. Offer at most 3–4 buttons at once (main move first, `tone: "primary"`, an `icon` each so it draws as a round badge, the rest under one `menu`). Don't set `phase` (no phase track). A `host` only calls the flow; it never comments on play or takes sides.
 
 **Done:** `npm run game -- check <slug>` reports no crashes, stuck games, refused moves or leaks.
 
