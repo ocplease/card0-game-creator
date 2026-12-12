@@ -3,7 +3,7 @@
 ## What a push may change
 
 A push changes **one game: the user's own**. Everything in the game folder is
-the game's: its box and details, preview video, rules and logic, cards and
+the game's: its details and cover, preview video, rules and logic, cards and
 art, 3D models and moves (`animations.json`), and its table layout. The
 platform is shared and not part of any game: lobby, accounts, invites, live
 chat, AI players, credits, the create flow, and the 3D table's code. Don't
@@ -17,8 +17,8 @@ change only through an edit copy and review.
 games/<slug>/
   game.json        details, decks; "cover", "preview", card "image"/"backImage" as paths in the folder
   rules.md  rules.ts  scenarios.ts  bot.ts  *.json (sourceFiles)
-  art/art.js       the box, card art and models, built with three.js
-  art/*.jpg        rendered art (cover.jpg, one per card…)
+  art/art.js       the cover (a flat coverArt poster, never a box), card art and models, built with three.js
+  art/*.jpg        rendered art (cover.jpg, one per card…) and table.jpg (a screenshot of the game, for the cover)
   animations.json  the game's props and moves on the 3D table (optional)
   assets/*.glb     its 3D models
   preview/preview.webm  a 30–60 s video of the game being played
@@ -107,10 +107,21 @@ the SQL through a tool that re-transcribes text, verify the stored
 
 ## Cover and card art
 
-Art first: build the box, the cards and the models in 3D in `art/art.js` and
+Art first: build the cover, the cards and the models in 3D in `art/art.js` and
 render them with `npm run game -- art <slug>` (in the card0 checkout; see its
 `games/README.md`). Copy the renders into `art/` and point `game.json` at
 them by path; `card0 game push` uploads them. No credits needed.
+
+The cover is never a 3D box (no box model, box picture or photographed box;
+the old box tools throw and `card0 game push` refuses art that calls them). It
+is a flat poster from `coverArt()` in `@card0/art` (templates `poster`,
+`split`, `stickers`, `type`, `retro`, with open-licensed display fonts). Once
+the game plays, use a screenshot of it on the dev table (`art/table.jpg`; in
+the card0 checkout `node scripts/shoot-table.mjs --src <served game.js>`)
+framed by the poster template:
+`coverArt({ template: 'poster', art: await image('art/table.jpg'), title, tagline, palette })`.
+A generated cover (below) is a flat illustration of the game's world, never a
+box or packaging.
 
 The 3D table can also draw every card itself (a name band, a letter and the
 description, or for text cards the title and text). For generated art
